@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J.A.R.V.I.S — MCU Intelligence System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- INTRO OVERLAY -->
+  <div id="intro-overlay">
+    <canvas id="intro-canvas"></canvas>
+    <div id="intro-content">
+      <div id="arc-reactor-intro">
+        <canvas id="lightning-canvas"></canvas>
+        <svg id="arc-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <!-- OUTER HOUSING RING -->
+          <circle cx="150" cy="150" r="145" fill="none" stroke="#0a2a3a" stroke-width="8"/>
+          <circle cx="150" cy="150" r="145" fill="none" stroke="#00d4ff" stroke-width="1" opacity="0.6"/>
+          <circle cx="150" cy="150" r="138" fill="none" stroke="#003344" stroke-width="4"/>
+
+          <!-- OUTER TICK MARKS -->
+          <g id="outer-ticks" stroke="#00d4ff" stroke-width="1.5" opacity="0.5">
+            <line x1="150" y1="5" x2="150" y2="18"/>
+            <line x1="150" y1="5" x2="150" y2="18" transform="rotate(30 150 150)"/>
+            <line x1="150" y1="5" x2="150" y2="18" transform="rotate(60 150 150)"/>
+            <line x1="150" y1="5" x2="150" y2="18" transform="rotate(90 150 150)"/>
+            <line x1="150" y1="5" x2="150" y2="18" transform="rotate(120 150 150)"/>
+            <line x1="150" y1="5" x2="150" y2="18" transform="rotate(150 150 150)"/>
+            <line x1="150" y1="5" x2="150" y2="18" transform="rotate(180 150 150)"/>
+            <line x1="150" y1="5" x2="150" y2="18" transform="rotate(210 150 150)"/>
+            <line x1="150" y1="5" x2="150" y2="18" transform="rotate(240 150 150)"/>
+            <line x1="150" y1="5" x2="150" y2="18" transform="rotate(270 150 150)"/>
+            <line x1="150" y1="5" x2="150" y2="18" transform="rotate(300 150 150)"/>
+            <line x1="150" y1="5" x2="150" y2="18" transform="rotate(330 150 150)"/>
+          </g>
+
+          <!-- TRIANGULAR SEGMENTS (8 segments like real arc reactor) -->
+          <g id="tri-segments" opacity="0.85">
+            <path d="M150,150 L150,60 A90,90 0 0,1 213,105 Z" fill="rgba(0,180,220,0.12)" stroke="#00d4ff" stroke-width="1.2"/>
+            <path d="M150,150 L213,105 A90,90 0 0,1 213,195 Z" fill="rgba(0,180,220,0.08)" stroke="#00d4ff" stroke-width="1.2"/>
+            <path d="M150,150 L213,195 A90,90 0 0,1 150,240 Z" fill="rgba(0,180,220,0.12)" stroke="#00d4ff" stroke-width="1.2"/>
+            <path d="M150,150 L150,240 A90,90 0 0,1 87,195 Z" fill="rgba(0,180,220,0.08)" stroke="#00d4ff" stroke-width="1.2"/>
+            <path d="M150,150 L87,195 A90,90 0 0,1 87,105 Z" fill="rgba(0,180,220,0.12)" stroke="#00d4ff" stroke-width="1.2"/>
+            <path d="M150,150 L87,105 A90,90 0 0,1 150,60 Z" fill="rgba(0,180,220,0.08)" stroke="#00d4ff" stroke-width="1.2"/>
+          </g>
+
+          <!-- SEGMENT DIVIDER LINES -->
+          <g stroke="#00d4ff" stroke-width="0.8" opacity="0.4">
+            <line x1="150" y1="150" x2="150" y2="58"/>
+            <line x1="150" y1="150" x2="150" y2="58" transform="rotate(60 150 150)"/>
+            <line x1="150" y1="150" x2="150" y2="58" transform="rotate(120 150 150)"/>
+            <line x1="150" y1="150" x2="150" y2="58" transform="rotate(180 150 150)"/>
+            <line x1="150" y1="150" x2="150" y2="58" transform="rotate(240 150 150)"/>
+            <line x1="150" y1="150" x2="150" y2="58" transform="rotate(300 150 150)"/>
+          </g>
+
+          <!-- OUTER SEGMENT RING -->
+          <circle cx="150" cy="150" r="90" fill="none" stroke="#00d4ff" stroke-width="2" opacity="0.7"/>
+          <circle cx="150" cy="150" r="90" fill="none" stroke="#00d4ff" stroke-width="8" opacity="0.06"/>
+
+          <!-- COIL RING (copper-style detail) -->
+          <circle cx="150" cy="150" r="78" fill="none" stroke="#1a4a5a" stroke-width="10"/>
+          <circle cx="150" cy="150" r="78" fill="none" stroke="#00d4ff" stroke-width="1" opacity="0.5"
+            stroke-dasharray="6 4"/>
+          <circle cx="150" cy="150" r="72" fill="none" stroke="#00d4ff" stroke-width="0.8" opacity="0.3"
+            stroke-dasharray="3 6"/>
+
+          <!-- INNER HEXAGON -->
+          <polygon points="150,100 193,125 193,175 150,200 107,175 107,125"
+            fill="rgba(0,30,50,0.9)" stroke="#00d4ff" stroke-width="2" opacity="0.9"/>
+          <polygon points="150,108 186,128 186,172 150,192 114,172 114,128"
+            fill="none" stroke="#00d4ff" stroke-width="0.8" opacity="0.4"/>
+
+          <!-- HEX INNER DETAIL LINES -->
+          <g stroke="#00d4ff" stroke-width="0.6" opacity="0.3">
+            <line x1="150" y1="100" x2="150" y2="200"/>
+            <line x1="107" y1="125" x2="193" y2="175"/>
+            <line x1="107" y1="175" x2="193" y2="125"/>
+          </g>
+
+          <!-- INNER GLOW RING -->
+          <circle cx="150" cy="150" r="52" fill="rgba(0,20,40,0.95)" stroke="#00d4ff" stroke-width="2"/>
+          <circle cx="150" cy="150" r="52" fill="none" stroke="#00d4ff" stroke-width="6" opacity="0.08"/>
+
+          <!-- SMALL DETAIL DOTS on inner ring -->
+          <circle cx="150" cy="98" r="3" fill="#00d4ff" opacity="0.9"/>
+          <circle cx="150" cy="98" r="3" fill="#00d4ff" opacity="0.9" transform="rotate(60 150 150)"/>
+          <circle cx="150" cy="98" r="3" fill="#00d4ff" opacity="0.9" transform="rotate(120 150 150)"/>
+          <circle cx="150" cy="98" r="3" fill="#00d4ff" opacity="0.9" transform="rotate(180 150 150)"/>
+          <circle cx="150" cy="98" r="3" fill="#00d4ff" opacity="0.9" transform="rotate(240 150 150)"/>
+          <circle cx="150" cy="98" r="3" fill="#00d4ff" opacity="0.9" transform="rotate(300 150 150)"/>
+
+          <!-- CORE GLOW LAYERS -->
+          <circle cx="150" cy="150" r="44" fill="rgba(0,100,160,0.15)"/>
+          <circle cx="150" cy="150" r="36" fill="rgba(0,150,200,0.2)"/>
+          <circle cx="150" cy="150" r="28" fill="rgba(0,200,240,0.3)"/>
+          <circle cx="150" cy="150" r="20" fill="rgba(0,220,255,0.5)"/>
+          <circle cx="150" cy="150" r="14" fill="rgba(100,240,255,0.7)"/>
+          <circle cx="150" cy="150" r="8"  fill="rgba(200,250,255,0.9)"/>
+          <circle cx="150" cy="150" r="4"  fill="#ffffff"/>
+
+          <!-- ROTATING OUTER RING (animated via CSS) -->
+          <circle id="spin-ring-outer" cx="150" cy="150" r="130"
+            fill="none" stroke="#00d4ff" stroke-width="1"
+            stroke-dasharray="20 10" opacity="0.35"/>
+          <circle id="spin-ring-inner" cx="150" cy="150" r="64"
+            fill="none" stroke="#00d4ff" stroke-width="1"
+            stroke-dasharray="8 6" opacity="0.5"/>
+        </svg>
+      </div>
+      <div id="intro-text">
+        <p id="init-text" class="typewriter"></p>
+        <p id="welcome-text" class="typewriter hidden"></p>
+      </div>
+      <div id="energy-bar-wrap">
+        <div id="energy-bar"></div>
+        <span id="energy-label">POWER CHARGING...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN SITE -->
+  <div id="main-site" class="hidden">
+
+    <!-- SCROLL PROGRESS -->
+  <div id="scroll-progress"></div>
+  <!-- WARP TUNNEL FLASH -->
+  <div id="warp-tunnel"></div>
+  <!-- CURSOR GLOW -->
+  <div id="cursor-glow"></div>
+  <!-- SCANLINE OVERLAY -->
+    <div class="scanlines"></div>
+
+    <!-- PARTICLES -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- HEADER -->
+    <header id="main-header">
+      <div class="header-inner">
+        <div class="logo">
+          <svg class="arc-logo" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" stroke="#00d4ff" stroke-width="1.5" fill="none" opacity="0.6"/>
+            <circle cx="30" cy="30" r="20" stroke="#00d4ff" stroke-width="1" fill="none" opacity="0.4"/>
+            <circle cx="30" cy="30" r="12" stroke="#00d4ff" stroke-width="1.5" fill="none" opacity="0.8"/>
+            <circle cx="30" cy="30" r="6" fill="#00d4ff" opacity="0.9"/>
+            <circle cx="30" cy="30" r="3" fill="#ffffff"/>
+            <line x1="30" y1="2" x2="30" y2="10" stroke="#00d4ff" stroke-width="1.5"/>
+            <line x1="30" y1="50" x2="30" y2="58" stroke="#00d4ff" stroke-width="1.5"/>
+            <line x1="2" y1="30" x2="10" y2="30" stroke="#00d4ff" stroke-width="1.5"/>
+            <line x1="50" y1="30" x2="58" y2="30" stroke="#00d4ff" stroke-width="1.5"/>
+          </svg>
+          <div class="logo-text">
+            <span class="logo-main">J.A.R.V.I.S</span>
+            <span class="logo-sub">Just A Rather Very Intelligent System</span>
+          </div>
+        </div>
+        <nav id="main-nav">
+          <a href="#hero" class="nav-link active">HOME</a>
+          <a href="#database" class="nav-link">MCU DATABASE</a>
+          <a href="#timeline" class="nav-link">TIMELINE</a>
+          <a href="#chat" class="nav-link">A.I. CHAT</a>
+          <a href="#vault" class="nav-link">VAULT</a>
+        </nav>
+        <div class="system-status">
+          <span class="status-dot"></span>
+          <span class="status-text">ONLINE</span>
+          <span class="status-divider">|</span>
+          <span class="status-power">PWR: <b>100%</b></span>
+          <span class="status-divider">|</span>
+          <span class="status-threat">THREAT: <b>NONE</b></span>
+        </div>
+        <button class="hamburger" id="hamburger">&#9776;</button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-bg">
+        <canvas id="reactor-assembly-canvas"></canvas>
+        <div class="hero-grid"></div>
+      </div>
+      <div class="hero-content">
+        <p class="hero-eyebrow glitch" data-text="STARK INDUSTRIES — CLASSIFIED">STARK INDUSTRIES — CLASSIFIED</p>
+        <h1 class="hero-title">WELCOME TO THE<br/><span class="glow-gold">HEART OF THE MCU</span></h1>
+        <p class="hero-sub">Every answer. Every secret. Every universe.</p>
+        <div class="search-wrap">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke="#00d4ff" stroke-width="2" fill="none"/><line x1="21" y1="21" x2="16.65" y2="16.65" stroke="#00d4ff" stroke-width="2"/></svg>
+            <input type="text" id="hero-search" placeholder="Ask JARVIS anything about the MCU..." autocomplete="off" />
+            <button id="hero-search-btn">SCAN</button>
+          </div>
+          <div class="suggestions">
+            <span class="chip" onclick="fillSearch(this)">Who is the strongest Avenger?</span>
+            <span class="chip" onclick="fillSearch(this)">What is the Infinity Gauntlet?</span>
+            <span class="chip" onclick="fillSearch(this)">Explain the multiverse</span>
+            <span class="chip" onclick="fillSearch(this)">Who created Ultron?</span>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-hint">&#9660; SCROLL TO EXPLORE</div>
+    </section>
+
+    <!-- STATS -->
+    <section id="stats" class="warp-section">
+      <div class="section-header">
+        <span class="sh-line"></span>
+        <span class="sh-title">MCU INTELLIGENCE OVERVIEW</span>
+        <span class="sh-line"></span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card" data-target="33" data-suffix="">
+          <div class="stat-arc"><div class="sa-ring"></div><div class="sa-core"></div></div>
+          <div class="stat-num"><span class="counter">0</span></div>
+          <div class="stat-label">FILMS RELEASED</div>
+        </div>
+        <div class="stat-card" data-target="5" data-suffix="">
+          <div class="stat-arc"><div class="sa-ring"></div><div class="sa-core"></div></div>
+          <div class="stat-num"><span class="counter">0</span></div>
+          <div class="stat-label">PHASES COMPLETE</div>
+        </div>
+        <div class="stat-card" data-target="100" data-suffix="+">
+          <div class="stat-arc"><div class="sa-ring"></div><div class="sa-core"></div></div>
+          <div class="stat-num"><span class="counter">0</span><span class="stat-suffix"></span></div>
+          <div class="stat-label">CHARACTERS</div>
+        </div>
+        <div class="stat-card" data-target="16" data-suffix="+">
+          <div class="stat-arc"><div class="sa-ring"></div><div class="sa-core"></div></div>
+          <div class="stat-num"><span class="counter">0</span><span class="stat-suffix"></span></div>
+          <div class="stat-label">YEARS OF STORY</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATABASE -->
+    <section id="database" class="warp-section">
+      <div class="section-header">
+        <span class="sh-line"></span>
+        <span class="sh-title">MCU KNOWLEDGE DATABASE</span>
+        <span class="sh-line"></span>
+      </div>
+      <div class="cards-grid">
+        <div class="k-card" data-color="#a855f7">
+          <div class="kc-glow"></div>
+          <div class="kc-icon">
+            <svg viewBox="0 0 60 60"><polygon points="30,5 55,20 55,40 30,55 5,40 5,20" stroke="#a855f7" stroke-width="2" fill="rgba(168,85,247,0.1)"/><circle cx="30" cy="30" r="8" fill="#a855f7" opacity="0.8"/></svg>
+          </div>
+          <h3 class="kc-title">INFINITY STONES</h3>
+          <p class="kc-desc">Six singularities condensed into stones of immeasurable power. Space, Mind, Reality, Power, Time, Soul.</p>
+          <div class="kc-footer">6 STONES CATALOGUED</div>
+        </div>
+        <div class="k-card" data-color="#00d4ff">
+          <div class="kc-glow"></div>
+          <div class="kc-icon">
+            <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" stroke="#00d4ff" stroke-width="2" fill="rgba(0,212,255,0.05)"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#00d4ff" font-size="22" font-family="Orbitron">A</text></svg>
+          </div>
+          <h3 class="kc-title">THE AVENGERS</h3>
+          <p class="kc-desc">Earth's Mightiest Heroes. Assembled to face threats no single hero could withstand.</p>
+          <div class="kc-footer">30+ HEROES INDEXED</div>
+        </div>
+        <div class="k-card" data-color="#ff4444">
+          <div class="kc-glow"></div>
+          <div class="kc-icon">
+            <svg viewBox="0 0 60 60"><polygon points="30,5 58,50 2,50" stroke="#ff4444" stroke-width="2" fill="rgba(255,68,68,0.1)"/><line x1="30" y1="18" x2="30" y2="35" stroke="#ff4444" stroke-width="3"/><circle cx="30" cy="42" r="3" fill="#ff4444"/></svg>
+          </div>
+          <h3 class="kc-title">VILLAINS</h3>
+          <p class="kc-desc">From Thanos to Kang. The greatest threats the universe has ever faced, fully documented.</p>
+          <div class="kc-footer">50+ THREATS LOGGED</div>
+        </div>
+        <div class="k-card" data-color="#00ff88">
+          <div class="kc-glow"></div>
+          <div class="kc-icon">
+            <svg viewBox="0 0 60 60"><circle cx="20" cy="30" r="12" stroke="#00ff88" stroke-width="2" fill="rgba(0,255,136,0.05)"/><circle cx="40" cy="30" r="12" stroke="#00ff88" stroke-width="2" fill="rgba(0,255,136,0.05)"/><circle cx="30" cy="20" r="12" stroke="#00ff88" stroke-width="2" fill="rgba(0,255,136,0.05)"/></svg>
+          </div>
+          <h3 class="kc-title">MULTIVERSE &amp; VARIANTS</h3>
+          <p class="kc-desc">Infinite timelines. Infinite variants. The Sacred Timeline and beyond, fully mapped.</p>
+          <div class="kc-footer">∞ UNIVERSES TRACKED</div>
+        </div>
+        <div class="k-card" data-color="#ffd700">
+          <div class="kc-glow"></div>
+          <div class="kc-icon">
+            <svg viewBox="0 0 60 60"><line x1="5" y1="30" x2="55" y2="30" stroke="#ffd700" stroke-width="2"/><circle cx="15" cy="30" r="5" fill="#ffd700"/><circle cx="30" cy="30" r="5" fill="#ffd700"/><circle cx="45" cy="30" r="5" fill="#ffd700"/><line x1="15" y1="30" x2="15" y2="15" stroke="#ffd700" stroke-width="1.5"/><line x1="30" y1="30" x2="30" y2="10" stroke="#ffd700" stroke-width="1.5"/><line x1="45" y1="30" x2="45" y2="18" stroke="#ffd700" stroke-width="1.5"/></svg>
+          </div>
+          <h3 class="kc-title">TIMELINE &amp; PHASES</h3>
+          <p class="kc-desc">From Iron Man (2008) to the latest release. Every phase, every film, in chronological order.</p>
+          <div class="kc-footer">5 PHASES MAPPED</div>
+        </div>
+        <div class="k-card" data-color="#ff8c00">
+          <div class="kc-glow"></div>
+          <div class="kc-icon">
+            <svg viewBox="0 0 60 60"><rect x="10" y="10" width="40" height="40" rx="4" stroke="#ff8c00" stroke-width="2" fill="rgba(255,140,0,0.05)"/><line x1="10" y1="22" x2="50" y2="22" stroke="#ff8c00" stroke-width="1.5"/><line x1="20" y1="32" x2="40" y2="32" stroke="#ff8c00" stroke-width="1"/><line x1="20" y1="40" x2="35" y2="40" stroke="#ff8c00" stroke-width="1"/></svg>
+          </div>
+          <h3 class="kc-title">DIRECTOR'S CUT</h3>
+          <p class="kc-desc">Official answers from Kevin Feige, the Russo Brothers, and MCU directors. Canon confirmed.</p>
+          <div class="kc-footer">200+ OFFICIAL ANSWERS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="timeline" class="warp-section">
+      <div class="section-header">
+        <span class="sh-line"></span>
+        <span class="sh-title">MCU PHASE TIMELINE</span>
+        <span class="sh-line"></span>
+      </div>
+      <div class="timeline-scroll-wrap">
+        <div class="timeline-track">
+          <div class="tl-phase" data-phase="1">
+            <div class="tl-node"><div class="tl-node-ring"></div><span>1</span></div>
+            <div class="tl-info">
+              <h4>PHASE ONE</h4>
+              <p>2008 — 2012</p>
+              <ul>
+                <li>Iron Man</li><li>The Incredible Hulk</li><li>Iron Man 2</li>
+                <li>Thor</li><li>Captain America: TFA</li><li>The Avengers</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tl-connector"><div class="tl-energy"></div></div>
+          <div class="tl-phase" data-phase="2">
+            <div class="tl-node"><div class="tl-node-ring"></div><span>2</span></div>
+            <div class="tl-info">
+              <h4>PHASE TWO</h4>
+              <p>2013 — 2015</p>
+              <ul>
+                <li>Iron Man 3</li><li>Thor: TDW</li><li>CA: TWS</li>
+                <li>GotG</li><li>Avengers: AoU</li><li>Ant-Man</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tl-connector"><div class="tl-energy"></div></div>
+          <div class="tl-phase" data-phase="3">
+            <div class="tl-node"><div class="tl-node-ring"></div><span>3</span></div>
+            <div class="tl-info">
+              <h4>PHASE THREE</h4>
+              <p>2016 — 2019</p>
+              <ul>
+                <li>Civil War</li><li>Doctor Strange</li><li>GotG Vol.2</li>
+                <li>Spider-Man: HC</li><li>Infinity War</li><li>Endgame</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tl-connector"><div class="tl-energy"></div></div>
+          <div class="tl-phase" data-phase="4">
+            <div class="tl-node"><div class="tl-node-ring"></div><span>4</span></div>
+            <div class="tl-info">
+              <h4>PHASE FOUR</h4>
+              <p>2021 — 2022</p>
+              <ul>
+                <li>Black Widow</li><li>Shang-Chi</li><li>Eternals</li>
+                <li>No Way Home</li><li>MoM</li><li>Love &amp; Thunder</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tl-connector"><div class="tl-energy"></div></div>
+          <div class="tl-phase" data-phase="5">
+            <div class="tl-node"><div class="tl-node-ring"></div><span>5</span></div>
+            <div class="tl-info">
+              <h4>PHASE FIVE</h4>
+              <p>2023 — Present</p>
+              <ul>
+                <li>Ant-Man 3</li><li>GotG Vol.3</li><li>The Marvels</li>
+                <li>Deadpool &amp; Wolverine</li><li>Captain America: BNW</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section id="chat" class="warp-section">
+      <div class="section-header">
+        <span class="sh-line"></span>
+        <span class="sh-title">J.A.R.V.I.S INTERFACE</span>
+        <span class="sh-line"></span>
+      </div>
+      <div class="chat-container">
+        <div class="chat-header">
+          <div class="ch-arc"><div class="ch-ring"></div><div class="ch-dot"></div></div>
+          <div class="ch-title">J.A.R.V.I.S — MCU INTELLIGENCE TERMINAL</div>
+          <div class="ch-status"><span class="ch-dot-status"></span> ACTIVE</div>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="msg jarvis">
+            <span class="msg-prefix">J.A.R.V.I.S &#9658;</span>
+            <span class="msg-text">Good day. I am J.A.R.V.I.S, your Marvel Cinematic Universe intelligence system. I have access to every film, every character, every confirmed answer from the directors. How may I assist you?</span>
+          </div>
+        </div>
+        <div class="chat-input-wrap">
+          <div class="waveform" id="waveform">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <input type="text" id="chat-input" placeholder="Query the MCU database..." autocomplete="off" />
+          <button id="chat-send">&#9658; SEND</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VAULT -->
+    <section id="vault" class="warp-section">
+      <div class="section-header">
+        <span class="sh-line"></span>
+        <span class="sh-title">DIRECTOR'S VAULT</span>
+        <span class="sh-line"></span>
+      </div>
+      <p class="vault-sub">Official answers confirmed by Kevin Feige, the Russo Brothers &amp; MCU directors</p>
+      <div class="vault-stamp">CLASSIFIED</div>
+      <div class="vault-grid">
+        <div class="vault-card">
+          <div class="vc-lock">&#128274;</div>
+          <div class="vc-source">Kevin Feige — 2019</div>
+          <h4 class="vc-q">Did Tony Stark know he was going to die when he snapped?</h4>
+          <p class="vc-a">Yes. Kevin Feige confirmed Tony knew the snap would kill him. He chose to sacrifice himself knowingly — the ultimate act of a man who went from "I am Iron Man" to meaning it completely.</p>
+        </div>
+        <div class="vault-card">
+          <div class="vc-lock">&#128274;</div>
+          <div class="vc-source">Russo Brothers — 2019</div>
+          <h4 class="vc-q">Did Captain America always know about Bucky killing the Starks?</h4>
+          <p class="vc-a">The Russo Brothers confirmed Steve Rogers learned about it from Zola's algorithm in The Winter Soldier, but chose not to tell Tony — a decision that fractured the Avengers.</p>
+        </div>
+        <div class="vault-card">
+          <div class="vc-lock">&#128274;</div>
+          <div class="vc-source">Kevin Feige — 2022</div>
+          <h4 class="vc-q">Is Loki truly dead after Infinity War?</h4>
+          <p class="vc-a">Feige confirmed the Loki killed by Thanos in Infinity War is truly dead — no tricks. The Loki in the series is the 2012 variant who escaped with the Tesseract during Endgame's time heist.</p>
+        </div>
+        <div class="vault-card">
+          <div class="vc-lock">&#128274;</div>
+          <div class="vc-source">James Gunn — 2023</div>
+          <h4 class="vc-q">What happened to Gamora after Endgame?</h4>
+          <p class="vc-a">James Gunn confirmed the 2014 Gamora who survived Endgame has no memory of the Guardians. GotG Vol.3 shows her journey — she chose the Ravagers, a new path entirely her own.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="main-footer" class="warp-section">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <svg viewBox="0 0 40 40" width="40" height="40">
+            <circle cx="20" cy="20" r="18" stroke="#00d4ff" stroke-width="1" fill="none" opacity="0.5"/>
+            <circle cx="20" cy="20" r="10" stroke="#00d4ff" stroke-width="1" fill="none" opacity="0.7"/>
+            <circle cx="20" cy="20" r="4" fill="#00d4ff"/>
+          </svg>
+          <span>J.A.R.V.I.S SYSTEM v3.0 — STARK INDUSTRIES</span>
+        </div>
+        <div class="footer-stats">
+          <span>UPTIME: <b>99.99%</b></span>
+          <span>QUERIES: <b id="query-count">4,782,341</b></span>
+          <span>UPDATED: <b id="footer-date"></b></span>
+        </div>
+        <div class="footer-links">
+          <a href="#hero" class="footer-btn">HOME</a>
+          <a href="#database" class="footer-btn">DATABASE</a>
+          <a href="#chat" class="footer-btn">CHAT</a>
+          <a href="#vault" class="footer-btn">VAULT</a>
+        </div>
+        <p class="footer-copy">&copy; 2025 STARK INDUSTRIES. ALL RIGHTS RESERVED. NOT AFFILIATED WITH MARVEL STUDIOS.</p>
+      </div>
+    </footer>
+
+  </div><!-- end main-site -->
+
+  <script src="js/particles.js"></script>
+  <script src="js/reactor-assembly.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
